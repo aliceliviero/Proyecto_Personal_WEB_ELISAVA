@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0F1115">
+  <meta name="description" content="Echoes in the Cities — a personal atlas of places, music and emotion.">
+  <title>Echoes in the Cities — A personal atlas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="#top" aria-label="Echoes in the Cities, home">EC<span class="wordmark-period">.</span></a>
+    <div class="header-tools" aria-label="Site tools">
+      <button class="icon-button" id="search-toggle" type="button" aria-label="Search cities" aria-expanded="false" aria-controls="search-panel">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.4"></circle><path d="m15.5 15.5 4.2 4.2"></path></svg>
+      </button>
+      <button class="icon-button" id="favourite-toggle" type="button" aria-label="Open favourites" aria-expanded="false" aria-controls="favourite-panel">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 8.9c0 5.2-8.2 10-8.2 10s-8.2-4.8-8.2-10A4.4 4.4 0 0 1 12 6.7a4.4 4.4 0 0 1 8.2 2.2Z"></path></svg>
+      </button>
+      <button class="icon-button" id="profile-toggle" type="button" aria-label="About this project" aria-expanded="false" aria-controls="profile-panel">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.3"></circle><path d="M5.5 20c.4-3.4 2.7-5.4 6.5-5.4s6.1 2 6.5 5.4"></path></svg>
+      </button>
+    </div>
+    <div class="utility-panel search-panel" id="search-panel" hidden>
+      <label for="city-search">Find a city</label>
+      <input id="city-search" type="search" placeholder="Try Barcelona, Paris…" autocomplete="off">
+      <div class="search-results" id="search-results" aria-live="polite"></div>
+    </div>
+    <div class="utility-panel favourite-panel" id="favourite-panel" hidden>
+      <span class="panel-kicker">YOUR FAVOURITES</span>
+      <p id="favourite-copy">Save a city to keep it close.</p>
+      <div class="favourite-list" id="favourite-list"></div>
+    </div>
+    <div class="utility-panel profile-panel" id="profile-panel" hidden>
+      <span class="panel-kicker">A PERSONAL ATLAS</span>
+      <p>Places leave traces. This map follows the ones that stayed with me.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="landing" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-mark"></span> PERSONAL PROJECT · ELISAVA</p>
+        <h1 id="hero-title">echoes in<br>the cities</h1>
+        <p class="hero-description">A map of the places, music and feelings you can carry with you.</p>
+        <p class="hero-instruction">Move through the world.<br>Choose a city to enter its map.</p>
+      </div>
+
+      <canvas class="globe-canvas" id="globe" tabindex="0" aria-label="Interactive globe. Move your cursor to rotate it; press Enter to open Barcelona or choose a city from the city list."></canvas>
+      <ul class="city-access-list visually-hidden" id="city-access-list" aria-label="Explore cities"></ul>
+      <p class="globe-caption"><span class="caption-line"></span> CITIES ARE MADE OF MOMENTS</p>
+
+      <div class="scroll-cue" aria-hidden="true"><span></span> SCROLL TO FOLLOW THE THREAD</div>
+    </section>
+
+    <section class="geography" id="project" aria-labelledby="geography-title">
+      <div class="geography-stage">
+        <div class="pink-aura" aria-hidden="true"></div>
+        <div class="city-traces" aria-hidden="true">
+          <svg class="trace trace-torino" viewBox="0 0 390 280"><path d="M22 211 76 175 61 142 118 113 101 76 159 49M78 265 115 224 104 187 152 158 139 123 195 91 180 56 224 25M157 270 177 231 164 195 211 164 198 128 253 97 236 59 282 32M235 268 251 226 237 192 283 160 268 124 323 95 310 58 357 27M17 185 84 199 148 185 216 201 287 181 368 198M49 133 117 146 181 129 251 145 322 127 376 139M89 84 154 99 219 79 286 94 350 77"/></svg>
+          <svg class="trace trace-barcelona" viewBox="0 0 420 300"><path d="M28 54 100 48 171 55 242 48 314 56 387 49M18 93 91 87 164 94 238 87 310 95 395 88M10 134 84 128 157 135 231 129 305 136 403 129M2 175 77 169 150 176 224 170 298 177 412 170M0 217 70 211 144 218 218 212 292 219 418 211M0 258 64 252 138 259 212 253 286 260 420 252M62 26 59 87 56 148 53 209 50 275M113 24 110 85 107 146 104 207 101 273M184 25 181 86 178 147 175 208 172 275M256 25 253 86 250 147 247 208 244 275M329 27 326 88 323 149 320 210 317 276M373 25 369 87 367 148 363 210 361 274M22 148 402 83M99 277 293 26"/></svg>
+          <svg class="trace trace-paris" viewBox="0 0 400 300"><path d="m31 225 52-40 27-61 65-27 67 16 52-35 74 22M50 258l47-46 23-56 62-30 62 12 57-31 62 23M17 181l68-21 25-55 75-32 58 13 47-39 75 12M90 283l35-73 16-52 58-37 64 9 44-50M136 20l-6 57M219 15l1 60M295 43l-17 48M43 93l52 14M75 251l64 18M238 237l47-32 55 4M277 171l54 5"/></svg>
+          <svg class="trace trace-venice" viewBox="0 0 390 290"><path d="m22 70 60 24 41 38 30 46 46 24 52-4 46-32 60-4M42 43l58 24 37 34 37 43 42 23 51-8 37-29 57-6M17 104l66 24 35 37 34 43 51 26 55-5 53-34 57-4M77 18l-10 52M123 33l-15 59M170 49l-20 59M221 45l-21 68M273 24l-26 84M325 43l-34 70M50 145l-12 65M103 167l-8 67M157 191l-3 67M215 211l9 58M272 190l22 54M320 161l36 47"/></svg>
+          <svg class="trace trace-sassuolo" viewBox="0 0 430 280"><path d="M20 39 104 48 181 38 260 47 338 39 409 49M13 84 96 94 174 83 253 93 331 84 417 94M7 129 89 139 167 128 246 138 324 129 424 139M3 176 82 185 160 175 239 184 317 176 429 185M0 224 75 231 153 221 232 230 310 222 432 230M51 20 47 85 42 150 38 215 33 260M130 23 126 88 121 153 117 218 112 265M207 19 203 84 199 149 195 214 190 264M286 24 282 89 278 154 274 219 269 266M365 20 361 85 357 150 353 215 348 265M45 194 104 129 173 90 238 126 306 177 382 215"/></svg>
+        </div>
+        <div class="geography-copy">
+          <p class="eyebrow geography-eyebrow">02 / THE GEOGRAPHY OF ME</p>
+          <h2 id="geography-title">every city<br><em>knows</em> something<br>about you</h2>
+          <p class="geography-note">A place keeps a version of us: a voice, a song, a feeling that returns when we find our way back.</p>
+          <span class="section-coordinate">41°23′ N&nbsp; 2°10′ E · AND EVERYWHERE BETWEEN</span>
+        </div>
+        <span class="geography-index">PLACES HOLD THE STORY / 02</span>
+      </div>
+    </section>
+
+    <section class="gallery" id="map" aria-labelledby="gallery-title">
+      <div class="gallery-heading">
+        <div>
+          <p class="eyebrow">03 / A NARRATIVE OF ME</p>
+          <h2 id="gallery-title">places that<br><em>stayed with me.</em></h2>
+        </div>
+        <div class="gallery-controls">
+          <span class="gallery-instruction">DRAG OR SCROLL SIDEWAYS</span>
+          <button class="gallery-arrow" id="gallery-prev" type="button" aria-label="Scroll gallery left">←</button>
+          <button class="gallery-arrow" id="gallery-next" type="button" aria-label="Scroll gallery right">→</button>
+        </div>
+      </div>
+      <div class="gallery-window" id="gallery-window" tabindex="0" aria-label="Photo gallery. Scroll horizontally to explore all ten places.">
+        <div class="gallery-track">
+          <figure class="gallery-item item-barcelona-wide"><img src="assets/gallery/barcelona-people.jpg" alt="Friends watching the sunset over Barcelona" loading="lazy"><figcaption><strong>Barcelona</strong></figcaption></figure>
+          <figure class="gallery-item item-torino-tall"><img src="assets/gallery/torino-mole.jpg" alt="The Mole Antonelliana seen through a Turin street" loading="lazy"><figcaption><strong>Torino</strong></figcaption></figure>
+          <figure class="gallery-item item-venice-wide"><img src="assets/gallery/venice-canal.jpg" alt="A quiet canal in Venice" loading="lazy"><figcaption><strong>Venezia</strong></figcaption></figure>
+          <figure class="gallery-item item-barcelona-tall"><img src="assets/gallery/barcelona-campus.jpg" alt="The Elisava building in Barcelona" loading="lazy"><figcaption><strong>Barcelona</strong></figcaption></figure>
+          <figure class="gallery-item item-paris-tall"><img src="assets/gallery/paris-street.jpg" alt="A Paris street lined with cafés and pale buildings" loading="lazy"><figcaption><strong>Paris</strong></figcaption></figure>
+          <figure class="gallery-item item-sassuolo-square"><img src="assets/gallery/sassuolo-home.jpg" alt="A quiet moment at home with a cat" loading="lazy"><figcaption><strong>Sassuolo</strong></figcaption></figure>
+          <figure class="gallery-item item-torino-wide"><img src="assets/gallery/torino-friends.jpg" alt="Friends sharing a late evening outside" loading="lazy"><figcaption><strong>Torino</strong></figcaption></figure>
+          <figure class="gallery-item item-barcelona-medium"><img src="assets/gallery/barcelona-park.jpg" alt="A sunny Barcelona park with people and bubbles" loading="lazy"><figcaption><strong>Barcelona</strong></figcaption></figure>
+          <figure class="gallery-item item-venice-tall"><img src="assets/gallery/venice-aperitivo.jpg" alt="Two drinks waiting at a neighbourhood bar" loading="lazy"><figcaption><strong>Venezia</strong></figcaption></figure>
+          <figure class="gallery-item item-torino-medium"><img src="assets/gallery/torino-lights.jpg" alt="Illuminated sculptures above a Turin square at night" loading="lazy"><figcaption><strong>Torino</strong></figcaption></figure>
+          <span class="gallery-endmark" aria-hidden="true">AND THE STORY KEEPS MOVING&nbsp; ↗</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="explore-nav" aria-label="Explore the project">
+    <a href="#top"><span class="nav-arrow">↖</span> explore the map</a>
+    <a href="#project">explore the project <span class="nav-arrow">↗</span></a>
+  </nav>
+
+  <section class="city-map-view" id="city-map-view" aria-hidden="true" aria-labelledby="map-city-title" hidden>
+    <header class="map-view-header">
+      <a class="wordmark" href="#top" aria-label="Echoes in the Cities">EC<span class="wordmark-period">.</span></a>
+      <span class="map-view-label">A PLACE, A MEMORY, A FEELING</span>
+      <button class="save-city" id="save-city" type="button" aria-pressed="false">♡ save city</button>
+      <button class="close-map" id="close-map" type="button"><span>×</span> back to the world</button>
+    </header>
+    <div class="city-map-heading">
+      <p class="eyebrow">CITY MAP / <span id="map-city-region">CATALUNYA · SPAIN</span></p>
+      <h2 id="map-city-title">Barcelona</h2>
+      <p id="map-city-subtitle">Ten moments, gathered in one city.</p>
+    </div>
+    <div class="city-map-art" id="city-map-art" aria-label="Map of the selected city">
+      <svg class="street-map" viewBox="0 0 1400 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <pattern id="barcelona-blocks" width="138" height="138" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)">
+            <rect x="10" y="10" width="118" height="118" rx="3" fill="none" stroke="rgba(243,244,246,.14)" stroke-width="1"/>
+            <path d="M38 10v118M72 10v118M103 10v118M10 38h118M10 72h118M10 103h118" stroke="rgba(243,244,246,.065)" stroke-width="1"/>
+          </pattern>
+          <linearGradient id="map-sea" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#14262a"/><stop offset="1" stop-color="#0F1115"/></linearGradient>
+        </defs>
+        <rect width="1400" height="900" fill="#101319"/>
+        <rect width="1400" height="900" fill="url(#barcelona-blocks)"/>
+        <path d="M0 83 312 169 568 210 789 273 1014 354 1197 420 1400 455M0 651 227 610 450 581 685 548 899 500 1108 483 1400 433" fill="none" stroke="rgba(243,244,246,.24)" stroke-width="7"/>
+        <path d="M112 0 187 900M536 0 595 900M981 0 929 900M0 367 1400 328M0 789 1400 732" fill="none" stroke="rgba(243,244,246,.18)" stroke-width="5"/>
+        <path d="M991 456c108-23 227-30 409-20v464H800c42-101 84-205 191-444Z" fill="url(#map-sea)" opacity=".92"/>
+        <path d="M991 456c108-23 227-30 409-20" fill="none" stroke="rgba(0,240,255,.28)" stroke-width="2"/>
+        <path d="M265 520c44-107 79-154 165-192 70-30 177-13 222 35 45 48 16 122-23 180-43 63-114 87-216 80-86-6-158-31-148-103Z" fill="none" stroke="rgba(255,71,182,.13)" stroke-width="2"/>
+      </svg>
+      <div class="map-area-label area-gracia">GRÀCIA</div>
+      <div class="map-area-label area-eixample">EIXAMPLE</div>
+      <div class="map-area-label area-born">EL BORN</div>
+      <div class="map-area-label area-raval">EL RAVAL</div>
+      <div class="map-area-label area-poblenou">POBLENOU</div>
+      <div class="map-area-label area-sea">MEDITERRANEAN SEA</div>
+      <div class="memory-markers" id="memory-markers" aria-label="Barcelona emotional memories"></div>
+      <div class="generic-map-message" id="generic-map-message" hidden><span class="generic-map-pulse"></span><p>Every city holds a story.<br><strong>This map is still taking shape.</strong></p></div>
+      <span class="map-scale">0 ───────── 500 M</span>
+      <span class="map-north">N<br>↑</span>
+    </div>
+
+    <aside class="memory-card" id="memory-card" aria-live="polite" hidden>
+      <div class="memory-card-head"><span id="memory-city">Barcelona</span><button id="close-memory" type="button" aria-label="Close memory">×</button></div>
+      <p class="memory-place-name" id="memory-place">Plaça del Sol · Gràcia</p>
+      <img class="memory-photo" id="memory-photo" src="assets/gallery/barcelona-park.jpg" alt="A moment from Barcelona">
+      <div class="memory-song-row">
+        <div class="album-cover" id="album-cover" aria-hidden="true"><span class="album-orbit"></span><span class="album-letter">E</span><small>ESPRESSO</small></div>
+        <div class="song-copy"><span class="song-label">ON REPEAT</span><strong id="memory-song">Espresso</strong><span id="memory-artist">Sabrina Carpenter</span></div>
+        <span class="song-sound" aria-hidden="true">♫</span>
+      </div>
+      <div class="memory-note-row"><span class="mood-chip" id="memory-mood"><i></i> happy</span><p id="memory-note">We stopped for one more, and suddenly it was midnight.</p></div>
+    </aside>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
