@@ -40,6 +40,8 @@ Omit fields that do not apply. Keep entries concise and focused on results.
 ## 2026-12-16 — Memory visibility and favourites
 - Added Public and Private options to the memory form. Private is the default and is linked to the browser that created the pin.
 - Added server storage for shared public pins and browser-specific private pins.
+- Adjusted memory cards to show full photos at their original proportions, using a blurred background for very tall or wide images.
+- Extended map movement beyond Barcelona and displayed the profile’s 15 Barcelona photos in chronological order.
 - Limited each favourites section to four items initially and added Discover more when more items are available.
 - Kept memory markers anchored to geographic coordinates as the map moves and refined the My pins city view.
 
@@ -47,7 +49,6 @@ Omit fields that do not apply. Keep entries concise and focused on results.
 - Added the All cities / My pins switch to the landing page.
 - Replaced the map tile service with OpenFreeMap and MapLibre so street maps load and support panning and zooming.
 - Added 15 personal memory pins in Barcelona with photos, dates, music and Spotify playback controls. Corrected image files and adjusted the photo layout to show whole images.
-- Extended map navigation beyond Barcelona and displayed the profile photo gallery in chronological order.
 - Raised the globe zoom limit to 2.4 times its initial size while keeping the circular boundary.
 - Added ordering and expandable lists to the profile, a horizontal photo gallery and a fix for hidden profile sections.
 - Added colour cues to emotion choices and separate symbols for songs and albums in the memory form.
