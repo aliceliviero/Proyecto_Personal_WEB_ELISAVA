@@ -1,42 +1,45 @@
-# Registre de canvis (Log)
+# Change log
 
-Aquest fitxer documenta els canvis rellevants del projecte, del més recent al més antic.
+This file records significant project changes, from newest to oldest.
 
-## Quan cal afegir una entrada?
+## When to add an entry
 
-Afegeix una entrada quan un canvi:
-- modifica el contingut o el comportament de la web;
-- afegeix, elimina o reorganitza fitxers;
-- corregeix un error;
-- canvia el disseny, l'accessibilitat o la compatibilitat;
-- modifica una decisió tècnica o un requisit del projecte.
+Add an entry when a change:
 
-No cal registrar cada petit retoc tipogràfic ni canvis automàtics sense impacte. Agrupa canvis petits relacionats en una sola entrada.
+- changes the website's content or behaviour;
+- adds, removes or reorganises files;
+- fixes an error;
+- changes the design, accessibility or compatibility;
+- changes a technical decision or project requirement.
 
-## Procés recomanat
+Small typography adjustments and automatic changes with no impact do not need separate entries. Group related small changes together.
 
-1. Abans d'acabar una tasca, comprova què has modificat amb `git diff` o revisant els fitxers a GitHub.
-2. Si el canvi és rellevant, afegeix una entrada nova **a dalt del registre**, just després d'aquestes instruccions i abans de les entrades antigues.
-3. Utilitza la data del dia en format ISO: `AAAA-MM-DD`.
-4. Escriu què ha canviat i per què, en punts breus. Anota incidències o tasques pendents només si n'hi ha.
-5. Inclou `log.md` en el mateix commit que el canvi documentat, sempre que sigui pràctic.
-6. Abans de fer el commit, comprova que l'entrada sigui fidel als canvis reals. No anotis tasques com a completades si no s'han verificat.
+## Recommended process
 
-## Format de cada entrada
+1. Before finishing a task, review the changes with `git diff` or by inspecting the files on GitHub.
+2. Add a new entry at the top of the log, after these instructions and before older entries.
+3. Use the date in ISO format, `YYYY-MM-DD`.
+4. Briefly describe what changed and why. Include issues or pending tasks when relevant.
+5. Include `log.md` in the same commit as the change it documents when practical.
+6. Before committing, check that the entry matches the actual changes. Do not mark tasks as complete unless they have been verified.
+
+## Entry format
 
 ```markdown
-## AAAA-MM-DD — Títol breu del canvi
-- **Canvis:** què s'ha afegit, modificat o corregit.
-- **Motiu:** quin objectiu té el canvi.
-- **Verificació:** com s'ha comprovat (si escau).
-- **Pendents/incidències:** només si n'hi ha.
+## YYYY-MM-DD — Short change title
+- **Changes:** what was added, modified or fixed.
+- **Reason:** the purpose of the change.
+- **Verification:** how it was checked, if applicable.
+- **Pending/issues:** only when relevant.
 ```
 
-Omet els camps que no siguin pertinents. Mantén les entrades concises i orientades a resultats.
+Omit fields that do not apply. Keep entries concise and focused on results.
 
 ---
 
----
+## 2026-12-16 — Translate the change log
+- **Changes:** translated the log instructions and the initial review entry into English.
+- **Reason:** keep the project documentation consistent and readable.
 
 ## 2026-11-17 – Project definition, Dark Mode identity, and documentation update
 - **Changes:** updated `index.html` with the project title (*Echoes in the City: a spatial and emotional cartography of music*), description, and research question in English; updated `style.css` with Helvetica typography and the Dark Mode palette (`#0F1115`, `#F3F4F6`, `#BD2DAA`, `#F57CE5`, `#B9FAF8`); updated `memoria.md`, `context.md`, and `log.md`.
@@ -44,8 +47,8 @@ Omet els camps que no siguin pertinents. Mantén les entrades concises i orienta
 - **Verification:** reviewed HTML/CSS files and verified Markdown formatting in GitHub preview.
 - **Pending/issues:** finalize secondary typeface pairing, design the logotype, and implement the interactive map exploration and user contribution flow.
 
-## 2026-11-02 – Revisió inicial i documentació
-- **Canvis:** revisats `README.md`, `index.html`, `style.css` i `script.js`; afegits `memoria.md`, `context.md` i aquest registre.
-- **Motiu:** documentar l'estructura inicial i establir una base per al manteniment.
-- **Verificació:** llegits els quatre fitxers originals; identificada una pàgina HTML bàsica amb CSS i JavaScript.
-- **Pendents/incidències:** definir el contingut definitiu de la pàgina i millorar el disseny.
+## 2026-11-02 – Initial review and documentation
+- **Changes:** reviewed `README.md`, `index.html`, `style.css` and `script.js`; added `memoria.md`, `context.md` and this log.
+- **Reason:** document the initial structure and establish a basis for maintenance.
+- **Verification:** read the four original files and identified a basic HTML page with CSS and JavaScript.
+- **Pending/issues:** define the final project content and improve the design.
