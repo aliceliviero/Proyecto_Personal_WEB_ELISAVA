@@ -9,35 +9,26 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6.22.0/dist/maplibre-gl.css">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="home-page">
+  <div class="echo-cursor" id="echo-cursor" popover="manual" aria-hidden="true"><span></span></div>
   <header class="site-header">
-    <a class="wordmark" href="#top" aria-label="Echoes in the Cities, home">EC<span class="wordmark-period">.</span></a>
+    <a class="wordmark" href="index.html#top" aria-label="Echoes in the Cities, home">EC<span class="wordmark-period">.</span></a>
     <div class="header-tools" aria-label="Site tools">
-      <button class="icon-button" id="search-toggle" type="button" aria-label="Search cities" aria-expanded="false" aria-controls="search-panel">
+      <button class="icon-button" id="search-toggle" type="button" aria-label="Search places, music and emotions" title="Search">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.4"></circle><path d="m15.5 15.5 4.2 4.2"></path></svg>
       </button>
-      <button class="icon-button" id="favourite-toggle" type="button" aria-label="Open favourites" aria-expanded="false" aria-controls="favourite-panel">
+      <button class="icon-button add-pin-toggle" id="add-pin-toggle" type="button" aria-label="Add a memory pin" aria-haspopup="dialog" title="Add a memory pin">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+      </button>
+      <button class="icon-button" id="favourite-toggle" type="button" aria-label="Open favourites" title="Favourites">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 8.9c0 5.2-8.2 10-8.2 10s-8.2-4.8-8.2-10A4.4 4.4 0 0 1 12 6.7a4.4 4.4 0 0 1 8.2 2.2Z"></path></svg>
       </button>
-      <button class="icon-button" id="profile-toggle" type="button" aria-label="About this project" aria-expanded="false" aria-controls="profile-panel">
+      <button class="icon-button" id="profile-toggle" type="button" aria-label="Open profile" title="Profile">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.3"></circle><path d="M5.5 20c.4-3.4 2.7-5.4 6.5-5.4s6.1 2 6.5 5.4"></path></svg>
       </button>
-    </div>
-    <div class="utility-panel search-panel" id="search-panel" hidden>
-      <label for="city-search">Find a city</label>
-      <input id="city-search" type="search" placeholder="Try Barcelona, Paris…" autocomplete="off">
-      <div class="search-results" id="search-results" aria-live="polite"></div>
-    </div>
-    <div class="utility-panel favourite-panel" id="favourite-panel" hidden>
-      <span class="panel-kicker">YOUR FAVOURITES</span>
-      <p id="favourite-copy">Save a city to keep it close.</p>
-      <div class="favourite-list" id="favourite-list"></div>
-    </div>
-    <div class="utility-panel profile-panel" id="profile-panel" hidden>
-      <span class="panel-kicker">A PERSONAL ATLAS</span>
-      <p>Places leave traces. This map follows the ones that stayed with me.</p>
     </div>
   </header>
 
@@ -47,14 +38,16 @@
         <p class="eyebrow"><span class="eyebrow-mark"></span> PERSONAL PROJECT · ELISAVA</p>
         <h1 id="hero-title">echoes in<br>the cities</h1>
         <p class="hero-description">A map of the places, music and feelings you can carry with you.</p>
-        <p class="hero-instruction">Move through the world.<br>Choose a city to enter its map.</p>
+        <p class="hero-instruction">Use two fingers to turn and zoom the world.<br>Choose a city to open its map.</p>
+        <div class="globe-view-switch" role="group" aria-label="Choose which cities appear on the globe">
+          <span>SHOW</span>
+          <button type="button" data-globe-filter="all" aria-pressed="true">All cities</button>
+          <button type="button" data-globe-filter="mine" aria-pressed="false">My pins</button>
+        </div>
       </div>
 
-      <canvas class="globe-canvas" id="globe" tabindex="0" aria-label="Interactive globe. Move your cursor to rotate it; press Enter to open Barcelona or choose a city from the city list."></canvas>
+      <canvas class="globe-canvas" id="globe" tabindex="0" aria-label="Interactive globe. Use two fingers to move vertically and horizontally and pinch to zoom in or out; click a city name to open its map. Press Enter to open Barcelona or choose from the city list."></canvas>
       <ul class="city-access-list visually-hidden" id="city-access-list" aria-label="Explore cities"></ul>
-      <p class="globe-caption"><span class="caption-line"></span> CITIES ARE MADE OF MOMENTS</p>
-
-      <div class="scroll-cue" aria-hidden="true"><span></span> SCROLL TO FOLLOW THE THREAD</div>
     </section>
 
     <section class="geography" id="project" aria-labelledby="geography-title">
@@ -108,64 +101,81 @@
   </main>
 
   <nav class="explore-nav" aria-label="Explore the project">
-    <a href="#top"><span class="nav-arrow">↖</span> explore the map</a>
-    <a href="#project">explore the project <span class="nav-arrow">↗</span></a>
+    <a href="project.html"><span class="nav-arrow">↖</span> explore the project</a>
+    <a href="emotions.html">explore the emotions</a>
+    <a href="map.html">explore the map <span class="nav-arrow">↗</span></a>
   </nav>
 
   <section class="city-map-view" id="city-map-view" aria-hidden="true" aria-labelledby="map-city-title" hidden>
     <header class="map-view-header">
-      <a class="wordmark" href="#top" aria-label="Echoes in the Cities">EC<span class="wordmark-period">.</span></a>
       <span class="map-view-label">A PLACE, A MEMORY, A FEELING</span>
       <button class="save-city" id="save-city" type="button" aria-pressed="false">♡ save city</button>
-      <button class="close-map" id="close-map" type="button"><span>×</span> back to the world</button>
     </header>
     <div class="city-map-heading">
       <p class="eyebrow">CITY MAP / <span id="map-city-region">CATALUNYA · SPAIN</span></p>
       <h2 id="map-city-title">Barcelona</h2>
-      <p id="map-city-subtitle">Ten moments, gathered in one city.</p>
+      <p id="map-city-subtitle">15 moments, gathered in one city.</p>
     </div>
     <div class="city-map-art" id="city-map-art" aria-label="Map of the selected city">
-      <svg class="street-map" viewBox="0 0 1400 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <defs>
-          <pattern id="barcelona-blocks" width="138" height="138" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)">
-            <rect x="10" y="10" width="118" height="118" rx="3" fill="none" stroke="rgba(243,244,246,.14)" stroke-width="1"/>
-            <path d="M38 10v118M72 10v118M103 10v118M10 38h118M10 72h118M10 103h118" stroke="rgba(243,244,246,.065)" stroke-width="1"/>
-          </pattern>
-          <linearGradient id="map-sea" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#14262a"/><stop offset="1" stop-color="#0F1115"/></linearGradient>
-        </defs>
-        <rect width="1400" height="900" fill="#101319"/>
-        <rect width="1400" height="900" fill="url(#barcelona-blocks)"/>
-        <path d="M0 83 312 169 568 210 789 273 1014 354 1197 420 1400 455M0 651 227 610 450 581 685 548 899 500 1108 483 1400 433" fill="none" stroke="rgba(243,244,246,.24)" stroke-width="7"/>
-        <path d="M112 0 187 900M536 0 595 900M981 0 929 900M0 367 1400 328M0 789 1400 732" fill="none" stroke="rgba(243,244,246,.18)" stroke-width="5"/>
-        <path d="M991 456c108-23 227-30 409-20v464H800c42-101 84-205 191-444Z" fill="url(#map-sea)" opacity=".92"/>
-        <path d="M991 456c108-23 227-30 409-20" fill="none" stroke="rgba(0,240,255,.28)" stroke-width="2"/>
-        <path d="M265 520c44-107 79-154 165-192 70-30 177-13 222 35 45 48 16 122-23 180-43 63-114 87-216 80-86-6-158-31-148-103Z" fill="none" stroke="rgba(255,71,182,.13)" stroke-width="2"/>
-      </svg>
-      <div class="map-area-label area-gracia">GRÀCIA</div>
-      <div class="map-area-label area-eixample">EIXAMPLE</div>
-      <div class="map-area-label area-born">EL BORN</div>
-      <div class="map-area-label area-raval">EL RAVAL</div>
-      <div class="map-area-label area-poblenou">POBLENOU</div>
-      <div class="map-area-label area-sea">MEDITERRANEAN SEA</div>
-      <div class="memory-markers" id="memory-markers" aria-label="Barcelona emotional memories"></div>
-      <div class="generic-map-message" id="generic-map-message" hidden><span class="generic-map-pulse"></span><p>Every city holds a story.<br><strong>This map is still taking shape.</strong></p></div>
-      <span class="map-scale">0 ───────── 500 M</span>
-      <span class="map-north">N<br>↑</span>
+      <span class="map-gesture-hint">TWO FINGERS TO MOVE · PINCH TO ZOOM</span>
     </div>
 
     <aside class="memory-card" id="memory-card" aria-live="polite" hidden>
-      <div class="memory-card-head"><span id="memory-city">Barcelona</span><button id="close-memory" type="button" aria-label="Close memory">×</button></div>
+      <div class="memory-card-head"><span id="memory-city">Barcelona</span><div class="memory-card-actions"><button id="save-pin" type="button" aria-label="Save this pin to favourites" aria-pressed="false">♡</button><button id="close-memory" type="button" aria-label="Close memory">×</button></div></div>
       <p class="memory-place-name" id="memory-place">Plaça del Sol · Gràcia</p>
-      <img class="memory-photo" id="memory-photo" src="assets/gallery/barcelona-park.jpg" alt="A moment from Barcelona">
+      <p class="memory-date" id="memory-date" hidden></p>
+      <p class="memory-visibility" id="memory-visibility" hidden></p>
+      <div class="memory-photo-frame"><img class="memory-photo-backdrop" id="memory-photo-backdrop" aria-hidden="true" alt=""><img class="memory-photo" id="memory-photo" src="assets/gallery/barcelona-park.jpg" alt="A moment from Barcelona"></div>
       <div class="memory-song-row">
-        <div class="album-cover" id="album-cover" aria-hidden="true"><span class="album-orbit"></span><span class="album-letter">E</span><small>ESPRESSO</small></div>
-        <div class="song-copy"><span class="song-label">ON REPEAT</span><strong id="memory-song">Espresso</strong><span id="memory-artist">Sabrina Carpenter</span></div>
-        <span class="song-sound" aria-hidden="true">♫</span>
+        <div class="album-cover" id="album-cover" aria-hidden="true"><img class="album-art-image" id="album-art-image" alt="" hidden><span class="album-orbit"></span><span class="album-letter">E</span><small>ESPRESSO</small></div>
+        <div class="song-copy"><span class="song-label" id="memory-music-label">ON REPEAT</span><strong id="memory-song">Espresso</strong><span id="memory-artist">Sabrina Carpenter</span></div>
+        <button class="memory-play-button" id="memory-play-button" type="button" aria-label="Play song on Spotify" aria-pressed="false" disabled><span class="play-icon" aria-hidden="true">▶</span><span class="pause-icon" aria-hidden="true">Ⅱ</span></button>
       </div>
+      <div class="memory-spotify-player" id="memory-spotify-player" aria-hidden="true"><div id="memory-spotify-embed"></div></div>
       <div class="memory-note-row"><span class="mood-chip" id="memory-mood"><i></i> happy</span><p id="memory-note">We stopped for one more, and suddenly it was midnight.</p></div>
     </aside>
   </section>
 
+  <dialog class="add-pin-dialog" id="add-pin-dialog" aria-labelledby="add-pin-title">
+    <form id="add-pin-form">
+      <div class="dialog-heading">
+        <div><span class="panel-kicker">ADD A MEMORY</span><h2 id="add-pin-title">Leave a trace.</h2></div>
+        <button class="dialog-close" id="close-add-pin" type="button" aria-label="Close form">×</button>
+      </div>
+      <p class="dialog-intro">Connect a place with music and the feeling you remember. Choose a song or a whole album.</p>
+      <div class="pin-form-grid">
+        <label>City<input name="city" id="pin-city" maxlength="100" placeholder="Search any city or town" autocomplete="off" aria-autocomplete="list" aria-controls="city-suggestions" required><div class="place-suggestions city-suggestions" id="city-suggestions" role="listbox" aria-label="City suggestions" hidden></div><small class="field-hint">Search for any city or town in the world.</small></label>
+        <div class="emotion-field"><span>Emotion</span><div class="emotion-picker" id="emotion-picker">
+          <select name="emotion" id="pin-emotion" tabindex="-1" aria-hidden="true"><option value="happy">Happy</option><option value="excited">Excited</option><option value="calm">Calm</option><option value="inspired">Inspired</option><option value="loved">Loved</option><option value="sad">Sad</option><option value="lonely">Lonely</option><option value="stressed">Stressed</option><option value="angry">Angry</option><option value="tired">Tired</option></select>
+          <button class="emotion-picker-trigger" id="emotion-picker-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="emotion-picker-options"><span class="emotion-picker-dot" aria-hidden="true"></span><span id="emotion-picker-value">Happy</span><span class="emotion-picker-chevron" aria-hidden="true">⌄</span></button>
+          <div class="emotion-picker-options" id="emotion-picker-options" role="listbox" aria-label="Choose an emotion" hidden></div>
+        </div></div>
+        <label class="form-wide">Place<input name="place" id="pin-place" maxlength="120" placeholder="Search for a place or type your own" autocomplete="off" aria-autocomplete="list" aria-controls="place-suggestions" required><div class="place-suggestions spotify-suggestions" id="place-suggestions" role="listbox" aria-label="Place suggestions" hidden></div><small class="field-hint">Live place suggestions powered by OpenStreetMap.</small></label>
+        <div class="form-wide music-entry-row">
+          <label>Music type<select name="musicType" id="pin-music-type"><option value="track">♫ Song</option><option value="album">▣ Album</option></select></label>
+          <label>Song or album<input name="song" id="pin-song" maxlength="80" placeholder="Search Spotify or type any title" autocomplete="off" aria-autocomplete="list" aria-controls="song-suggestions" required><div class="spotify-suggestions" id="song-suggestions" role="listbox" aria-label="Spotify music suggestions" hidden></div><small class="field-hint">Search Spotify as you type, or enter any title.</small></label>
+        </div>
+        <label class="form-wide">Artist<input name="artist" id="pin-artist" maxlength="60" placeholder="Search Spotify or type any artist" autocomplete="off" aria-autocomplete="list" aria-controls="artist-suggestions" required><div class="spotify-suggestions" id="artist-suggestions" role="listbox" aria-label="Spotify artist suggestions" hidden></div><small class="field-hint">Choose a result or keep your own text.</small></label>
+        <label class="form-wide">A short note<textarea name="note" maxlength="180" rows="2" placeholder="What do you remember about this moment?" required></textarea></label>
+        <fieldset class="form-wide pin-visibility"><legend>Visibility</legend><div class="visibility-options">
+          <label><input type="radio" name="visibility" value="private" checked><span><strong>Private</strong><small>Only you can see this pin.</small></span></label>
+          <label><input type="radio" name="visibility" value="public"><span><strong>Public</strong><small>Everyone can see this pin.</small></span></label>
+        </div><small class="field-hint" id="visibility-hint">Private pins are linked to this browser.</small></fieldset>
+        <div class="form-wide photo-source-field"><span class="photo-source-label">Photo</span><div class="photo-source-actions"><button class="photo-source-button" type="button" data-photo-source="camera">Take a photo</button><button class="photo-source-button" type="button" data-photo-source="library">Choose from gallery</button><button class="photo-source-button" type="button" data-photo-source="files">Browse files</button></div><input id="pin-photo-camera" class="pin-photo-input visually-hidden" type="file" accept="image/*" capture="environment" aria-label="Take a photo"><input id="pin-photo-library" class="pin-photo-input visually-hidden" type="file" accept="image/*" aria-label="Choose a photo from your device gallery"><input id="pin-photo-files" class="pin-photo-input visually-hidden" type="file" accept="image/*,.heic,.heif" aria-label="Choose an image file"><span id="photo-choice" class="photo-choice" aria-live="polite">No photo selected yet</span><small class="field-hint">On supported phones, Take a photo opens the camera and Choose from gallery opens the photo picker. On computers, the browser opens its image chooser.</small></div>
+      </div>
+      <p class="form-error" id="add-pin-error" role="alert" hidden></p>
+      <div class="dialog-actions"><span id="pin-storage-note">Saved in this browser</span><button class="place-pin-button" type="submit">Place pin <span>↗</span></button></div>
+    </form>
+  </dialog>
+
+  <script src="data.js"></script>
+  <script src="shared-pins.js"></script>
+  <script type="module">
+    import * as maplibregl from 'https://unpkg.com/maplibre-gl@6.22.0/dist/maplibre-gl.mjs';
+    window.EchoesMapLibre = maplibregl;
+    window.dispatchEvent(new Event('echoes-maplibre-ready'));
+  </script>
+  <script src="cursor.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

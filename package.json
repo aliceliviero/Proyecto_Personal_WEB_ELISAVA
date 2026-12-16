@@ -1,0 +1,8 @@
+{
+  "name": "echoes-in-the-cities",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node dev.js"
+  }
+}
