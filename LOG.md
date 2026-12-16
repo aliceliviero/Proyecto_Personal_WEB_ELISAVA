@@ -37,6 +37,10 @@ Omit fields that do not apply. Keep entries concise and focused on results.
 
 ---
 
+## 2026-12-16 — Organise website files
+- **Changes:** Grouped secondary HTML pages in `pages/` and JavaScript files in `scripts/`. Updated navigation, resource and API paths to support the new structure.
+- **Reason:** Make the project easier to navigate while keeping the four main documents at the root.
+
 ## 2026-12-16 — Memory visibility and favourites
 - **Changes:** Added Public and Private options to the memory form.
   - Private is the default and is linked to the browser that created the pin.

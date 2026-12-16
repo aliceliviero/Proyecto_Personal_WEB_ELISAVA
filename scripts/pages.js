@@ -2,10 +2,10 @@ window.EchoesPinsReady.then(() => {
   const { cities, memories, emotions, emotionColors, musicExamples } = window.EchoesData;
   const content = document.querySelector('#page-content');
   const page = document.body.dataset.page;
-  const exploreDestination = { project: 'project.html', emotions: 'emotions.html', emotion: 'emotions.html', map: 'map.html' }[page];
+  const exploreDestination = { project: window.EchoesPageUrl('project.html'), emotions: window.EchoesPageUrl('emotions.html'), emotion: window.EchoesPageUrl('emotions.html'), map: window.EchoesPageUrl('map.html') }[page];
   if (exploreDestination) {
     document.querySelectorAll('.explore-nav a').forEach((item) => {
-      if (item.getAttribute('href') === exploreDestination) item.setAttribute('aria-current', 'page');
+      if (item.href === exploreDestination) item.setAttribute('aria-current', 'page');
     });
   }
   const readList = (key) => {
@@ -37,10 +37,10 @@ window.EchoesPinsReady.then(() => {
   const savedPins = new Set(readList('echoes-favourite-pins'));
   const params = new URLSearchParams(location.search);
 
-  document.querySelector('#search-toggle').addEventListener('click', () => { location.href = 'search.html'; });
-  document.querySelector('#favourite-toggle').addEventListener('click', () => { location.href = 'favourites.html'; });
-  document.querySelector('#profile-toggle').addEventListener('click', () => { location.href = 'profile.html'; });
-  document.querySelector('#add-pin-toggle').addEventListener('click', () => { location.href = 'index.html?addPin=1'; });
+  document.querySelector('#search-toggle').addEventListener('click', () => { location.href = window.EchoesPageUrl('search.html'); });
+  document.querySelector('#favourite-toggle').addEventListener('click', () => { location.href = window.EchoesPageUrl('favourites.html'); });
+  document.querySelector('#profile-toggle').addEventListener('click', () => { location.href = window.EchoesPageUrl('profile.html'); });
+  document.querySelector('#add-pin-toggle').addEventListener('click', () => { location.href = window.EchoesHomeUrl('index.html?addPin=1'); });
 
   const node = (tag, className = '', text = '') => {
     const item = document.createElement(tag);
@@ -53,7 +53,7 @@ window.EchoesPinsReady.then(() => {
     item.href = href;
     return item;
   };
-  const cityUrl = (cityName, memoryId = '') => `index.html?city=${encodeURIComponent(cityName)}${memoryId ? `&memory=${encodeURIComponent(memoryId)}` : ''}`;
+  const cityUrl = (cityName, memoryId = '') => `${window.EchoesHomeUrl("index.html")}?city=${encodeURIComponent(cityName)}${memoryId ? `&memory=${encodeURIComponent(memoryId)}` : ''}`;
   const memoriesFor = (cityName) => allMemories.filter((memory) => memory.city === cityName);
   const emotionById = (id) => emotions.find((emotion) => emotion.id === id) || emotions[0];
   const spotifyUrl = (item, embed = false) => `https://open.spotify.com/${embed ? 'embed/' : ''}${item.spotifyType}/${item.spotifyId}${embed ? '?utm_source=generator&theme=0' : ''}`;
@@ -207,7 +207,7 @@ window.EchoesPinsReady.then(() => {
     }
     content.append(story);
     const links = node('div', 'feature-links');
-    links.append(link('map.html', 'feature-link', 'Enter the map ↗'), link('emotions.html', 'feature-link', 'Meet the emotions ↗'), link('search.html', 'feature-link', 'Search a song or a place ↗'), link('profile.html', 'feature-link', 'Browse the photo gallery ↗'));
+    links.append(link(window.EchoesPageUrl('map.html'), 'feature-link', 'Enter the map ↗'), link(window.EchoesPageUrl('emotions.html'), 'feature-link', 'Meet the emotions ↗'), link(window.EchoesPageUrl('search.html'), 'feature-link', 'Search a song or a place ↗'), link(window.EchoesPageUrl('profile.html'), 'feature-link', 'Browse the photo gallery ↗'));
     content.append(links);
   }
 
@@ -218,7 +218,7 @@ window.EchoesPinsReady.then(() => {
       const section = addSection(content, group, group === 'Positive' ? '01 / OPENING UP' : '02 / TURNING INWARD');
       const grid = node('div', 'emotion-grid');
       emotions.filter((emotion) => emotion.group === group).forEach((emotion) => {
-        const card = link(`emotion.html?mood=${encodeURIComponent(emotion.id)}`, 'emotion-card', '');
+        const card = link(`${window.EchoesPageUrl('emotion.html')}?mood=${encodeURIComponent(emotion.id)}`, 'emotion-card', '');
         card.style.setProperty('--mood-color', emotion.color);
         card.append(node('span', 'emotion-swatch'), node('p', 'emotion-group', emotion.group), node('h3', '', emotion.label), node('p', 'emotion-description', emotion.description), node('span', 'card-arrow', 'Explore this feeling ↗'));
         grid.append(card);
@@ -301,12 +301,12 @@ window.EchoesPinsReady.then(() => {
     form.addEventListener('submit', (event) => {
       event.preventDefault();
       const q = input.value.trim();
-      if (q) location.href = `search.html?q=${encodeURIComponent(q)}`;
+      if (q) location.href = `${window.EchoesPageUrl('search.html')}?q=${encodeURIComponent(q)}`;
     });
     content.append(form);
     const examples = node('div', 'search-examples');
     examples.append(node('span', 'quiet-label', 'Try an example'));
-    for (const text of ['Don’t Look Back in Anger', 'Harry Styles', 'LUX', 'techno', 'euforico']) examples.append(link(`search.html?q=${encodeURIComponent(text)}`, 'example-chip', text));
+    for (const text of ['Don’t Look Back in Anger', 'Harry Styles', 'LUX', 'techno', 'euforico']) examples.append(link(`${window.EchoesPageUrl('search.html')}?q=${encodeURIComponent(text)}`, 'example-chip', text));
     content.append(examples);
     const results = node('div', 'search-results-page');
     content.append(results);
@@ -344,7 +344,7 @@ window.EchoesPinsReady.then(() => {
       section.append(spotifySearch);
     }
     const resolved = resolveEmotion(query);
-    if (resolved) results.append(link(`emotion.html?mood=${encodeURIComponent(resolved.emotion.id)}&from=${encodeURIComponent(query)}`, 'emotion-result', `Explore ${resolved.emotion.label.toLowerCase()} ↗`));
+    if (resolved) results.append(link(`${window.EchoesPageUrl('emotion.html')}?mood=${encodeURIComponent(resolved.emotion.id)}&from=${encodeURIComponent(query)}`, 'emotion-result', `Explore ${resolved.emotion.label.toLowerCase()} ↗`));
     if (!foundCities.length && !music && !resolved) results.append(node('p', 'empty-note', 'No exact match yet. Try a city, song, artist, album, genre or one of the ten emotions.'));
   }
 
@@ -434,7 +434,7 @@ window.EchoesPinsReady.then(() => {
     const counts = emotions.map((emotion) => ({ emotion, count: allMemories.filter((memory) => memory.mood === emotion.id).length })).sort((a, b) => b.count - a.count);
     const feelingGrid = node('div', 'feeling-rhythm');
     counts.forEach(({ emotion, count }) => {
-      const item = link(`emotion.html?mood=${emotion.id}`, 'feeling-count', '');
+      const item = link(`${window.EchoesPageUrl('emotion.html')}?mood=${emotion.id}`, 'feeling-count', '');
       item.style.setProperty('--mood-color', emotion.color);
       item.append(node('i'), node('strong', '', emotion.label), node('small', '', `${count} ${count === 1 ? 'moment' : 'moments'}`));
       feelingGrid.append(item);
@@ -540,7 +540,7 @@ window.EchoesPinsReady.then(() => {
       cover.style.setProperty('--cover-color', mood.color);
       const copy = node('span', '', '');
       copy.append(node('strong', '', memory.song), node('small', '', `${memory.artist} · ${memory.city}`));
-      song.href = `search.html?q=${encodeURIComponent(memory.song)}`;
+      song.href = `${window.EchoesPageUrl('search.html')}?q=${encodeURIComponent(memory.song)}`;
       song.append(cover, copy, node('i', '', '↗'));
       songGrid.append(song);
       });
@@ -565,7 +565,7 @@ window.EchoesPinsReady.then(() => {
     photos.forEach((memory, index) => {
       const figure = node('figure', `profile-photo photo-${index + 1}`);
       const image = document.createElement('img');
-      image.src = memory.photo.startsWith('data:') ? memory.photo : `assets/gallery/${memory.photo}`;
+      image.src = memory.photo.startsWith('data:') ? memory.photo : window.EchoesHomeUrl(`assets/gallery/${memory.photo}`);
       image.alt = `${memory.place}, Barcelona${memory.date ? `, ${memory.date}` : ''}`;
       image.loading = 'lazy';
       const caption = `${memory.place}${memory.date ? ` · ${memory.date}` : ''}`;

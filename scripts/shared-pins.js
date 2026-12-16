@@ -1,7 +1,11 @@
 // Load the pins this browser is allowed to see before rendering any page.
 window.EchoesSharedPins = [];
 window.EchoesPinServer = false;
-window.EchoesPinsReady = location.protocol === 'file:' ? Promise.resolve() : fetch('/api/pins', { credentials: 'same-origin', cache: 'no-store' })
+const echoesRoot = new URL('../', document.currentScript.src);
+window.EchoesHomeUrl = (path) => new URL(path, echoesRoot).href;
+window.EchoesPageUrl = (path) => window.EchoesHomeUrl(`pages/${path}`);
+window.EchoesApiUrl = (route) => window.EchoesHomeUrl(`api/${route}`);
+window.EchoesPinsReady = location.protocol === 'file:' ? Promise.resolve() : fetch(window.EchoesApiUrl('pins'), { credentials: 'same-origin', cache: 'no-store' })
   .then((response) => {
     if (!response.ok) throw new Error('Pins unavailable');
     return response.json();

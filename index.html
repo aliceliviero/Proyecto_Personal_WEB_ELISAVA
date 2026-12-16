@@ -101,9 +101,9 @@
   </main>
 
   <nav class="explore-nav" aria-label="Explore the project">
-    <a href="project.html"><span class="nav-arrow">↖</span> explore the project</a>
-    <a href="emotions.html">explore the emotions</a>
-    <a href="map.html">explore the map <span class="nav-arrow">↗</span></a>
+    <a href="pages/project.html"><span class="nav-arrow">↖</span> explore the project</a>
+    <a href="pages/emotions.html">explore the emotions</a>
+    <a href="pages/map.html">explore the map <span class="nav-arrow">↗</span></a>
   </nav>
 
   <section class="city-map-view" id="city-map-view" aria-hidden="true" aria-labelledby="map-city-title" hidden>
@@ -168,14 +168,14 @@
     </form>
   </dialog>
 
-  <script src="data.js"></script>
-  <script src="shared-pins.js"></script>
+  <script src="scripts/data.js"></script>
+  <script src="scripts/shared-pins.js"></script>
   <script type="module">
     import * as maplibregl from 'https://unpkg.com/maplibre-gl@6.22.0/dist/maplibre-gl.mjs';
     window.EchoesMapLibre = maplibregl;
     window.dispatchEvent(new Event('echoes-maplibre-ready'));
   </script>
-  <script src="cursor.js"></script>
-  <script src="script.js"></script>
+  <script src="scripts/cursor.js"></script>
+  <script src="scripts/script.js"></script>
 </body>
 </html>

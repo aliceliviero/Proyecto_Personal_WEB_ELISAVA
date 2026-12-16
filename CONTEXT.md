@@ -9,12 +9,11 @@ The personal atlas is an individual archive of moments. Each pin brings together
 ## Structure
 
 - `index.html` introduces the project, interactive globe, photo gallery and memory form.
-- `map.html`, `project.html`, `emotions.html` and `emotion.html` provide exploration views.
-- `search.html`, `favourites.html` and `profile.html` provide search, saved items and the personal atlas.
+- `pages/` contains the map, project, emotions, emotion, search, favourites and profile pages.
 - `style.css` defines the dark visual system, pink accents, layouts and responsive states.
-- `data.js` contains city, memory and emotion data.
-- `script.js` handles the globe, maps, memory form and interactions. `pages.js` renders the other views.
-- `cursor.js` handles the custom cursor. `shared-pins.js` loads available shared pins.
+- `scripts/data.js` contains city, memory and emotion data.
+- `scripts/script.js` handles the globe, maps, memory form and interactions. `scripts/pages.js` renders the other views.
+- `scripts/cursor.js` handles the custom cursor. `scripts/shared-pins.js` loads available shared pins and resolves site paths.
 - `server.js` serves the site and API routes. `dev.js` restarts the server during development.
 - `assets/gallery/` contains the photographs used in the interface.
 

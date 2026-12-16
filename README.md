@@ -38,4 +38,5 @@ The repository root is the static entry point. To support shared pins online, ho
 - `INSTRUCTIONS.md` explains how to work on the project.
 - `LOG.md` records significant changes.
 
+Secondary pages live in `pages/`, JavaScript files in `scripts/`, and photographs in `assets/gallery/`. The homepage and shared stylesheet remain at the root.
 The repository root is the current version of the site.

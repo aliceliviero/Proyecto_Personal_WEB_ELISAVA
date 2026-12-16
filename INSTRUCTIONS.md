@@ -7,8 +7,8 @@ Use Node.js 18 or later. From the project root run `npm start` and open http://1
 ## Edit the site
 
 1. Edit HTML for page structure and `style.css` for the shared visual system.
-2. Edit `script.js` for the globe, map and form, or `pages.js` for the exploration views.
-3. Keep sample cities, memories and emotion descriptions in `data.js`. Put gallery images in `assets/gallery/` and update their references.
+2. Edit `scripts/script.js` for the globe, map and form, or `scripts/pages.js` for the exploration views. Secondary HTML pages live in `pages/`.
+3. Keep sample cities, memories and emotion descriptions in `scripts/data.js`. Put gallery images in `assets/gallery/` and update their references.
 4. Keep interface text and project documentation in English. Use the same names for features across pages.
 5. Record significant changes in `LOG.md` and update `CONTEXT.md` when the structure changes.
 

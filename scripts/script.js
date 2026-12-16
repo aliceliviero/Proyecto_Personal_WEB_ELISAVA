@@ -553,7 +553,7 @@ function showMemory(memory, marker) {
   const photo = document.querySelector('#memory-photo');
   const photoFrame = document.querySelector('.memory-photo-frame');
   const photoBackdrop = document.querySelector('#memory-photo-backdrop');
-  const photoSource = memory.photo.startsWith('data:') ? memory.photo : `assets/gallery/${memory.photo}`;
+  const photoSource = memory.photo.startsWith('data:') ? memory.photo : window.EchoesHomeUrl(`assets/gallery/${memory.photo}`);
   const updatePhotoRatio = () => {
     if (!photo.naturalWidth || !photo.naturalHeight) return;
     photoFrame.style.setProperty('--memory-photo-ratio', `${photo.naturalWidth} / ${photo.naturalHeight}`);
@@ -839,9 +839,9 @@ window.addEventListener('resize', fitGlobe);
 if (window.ResizeObserver) new ResizeObserver(fitGlobe).observe(canvas);
 animationFrame = window.requestAnimationFrame(renderGlobe);
 
-document.querySelector('#search-toggle').addEventListener('click', () => { window.location.href = 'search.html'; });
-document.querySelector('#favourite-toggle').addEventListener('click', () => { window.location.href = 'favourites.html'; });
-document.querySelector('#profile-toggle').addEventListener('click', () => { window.location.href = 'profile.html'; });
+document.querySelector('#search-toggle').addEventListener('click', () => { window.location.href = window.EchoesPageUrl('search.html'); });
+document.querySelector('#favourite-toggle').addEventListener('click', () => { window.location.href = window.EchoesPageUrl('favourites.html'); });
+document.querySelector('#profile-toggle').addEventListener('click', () => { window.location.href = window.EchoesPageUrl('profile.html'); });
 
 document.querySelector('#save-city').addEventListener('click', () => {
   if (!currentCity) return;
@@ -1045,7 +1045,7 @@ function enableSpotifySearch(input, panel, types, onChoose) {
       request = new AbortController();
       try {
         const params = new URLSearchParams({ q: query, type: types.join(','), limit: '4' });
-        const response = await fetch(`/api/spotify-search?${params}`, { signal: request.signal });
+        const response = await fetch(`${window.EchoesApiUrl('spotify-search')}?${params}`, { signal: request.signal });
         const payload = await response.json();
         if (!response.ok) {
           const message = payload.error === 'spotify-not-configured'
@@ -1164,7 +1164,7 @@ async function resolveCityForForm(value) {
   if (known) return known;
   try {
     const params = new URLSearchParams({ q: query, lang: (navigator.language || 'en').slice(0, 2) });
-    const response = await fetch(`/api/city-search?${params}`);
+    const response = await fetch(`${window.EchoesApiUrl('city-search')}?${params}`);
     if (response.ok) {
       const payload = await response.json();
       const exact = (payload.results || []).find((city) => normalizeCityName(city.name) === normalizeCityName(query));
@@ -1192,7 +1192,7 @@ pinCityInput.addEventListener('input', () => {
     citySearchRequest = new AbortController();
     try {
       const params = new URLSearchParams({ q: query, lang: (navigator.language || 'en').slice(0, 2) });
-      const response = await fetch(`/api/city-search?${params}`, { signal: citySearchRequest.signal });
+      const response = await fetch(`${window.EchoesApiUrl('city-search')}?${params}`, { signal: citySearchRequest.signal });
       const payload = await response.json();
       if (!response.ok || pinCityInput.value.trim() !== query) throw new Error('city-search-failed');
       const results = [...localMatches];
@@ -1291,7 +1291,7 @@ pinPlaceInput.addEventListener('input', () => {
       params.set('lon', String(selectedCity.lon));
     }
     try {
-      const response = await fetch(`/api/place-search?${params}`, { signal: placeSearchRequest.signal });
+      const response = await fetch(`${window.EchoesApiUrl('place-search')}?${params}`, { signal: placeSearchRequest.signal });
       const payload = await response.json();
       if (!response.ok) throw new Error('place-search-failed');
       const seen = new Set(localMatches.map((place) => place.value.toLocaleLowerCase()));
@@ -1371,7 +1371,7 @@ document.querySelector('#add-pin-form').addEventListener('submit', async (event)
     };
     let savedMemory = memory;
     if (window.EchoesPinServer) {
-      const response = await fetch('/api/pins', {
+      const response = await fetch(window.EchoesApiUrl('pins'), {
         method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify(memory)
       });
       if (!response.ok) throw new Error('The pin could not be saved to the site. Please try again.');
