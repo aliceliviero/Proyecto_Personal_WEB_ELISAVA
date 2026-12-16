@@ -37,9 +37,57 @@ Omit fields that do not apply. Keep entries concise and focused on results.
 
 ---
 
-## 2026-12-16 — Translate the change log
-- **Changes:** translated the log instructions and the initial review entry into English.
-- **Reason:** keep the project documentation consistent and readable.
+## 2026-12-16 — Memory visibility and favourites
+- Added Public and Private options to the memory form. Private is the default and is linked to the browser that created the pin.
+- Added server storage for shared public pins and browser-specific private pins.
+- Limited each favourites section to four items initially and added Discover more when more items are available.
+- Kept memory markers anchored to geographic coordinates as the map moves and refined the My pins city view.
+
+## 2026-12-15 — City maps, memories and browsing
+- Added the All cities / My pins switch to the landing page.
+- Replaced the map tile service with OpenFreeMap and MapLibre so street maps load and support panning and zooming.
+- Added 15 personal memory pins in Barcelona with photos, dates, music and Spotify playback controls. Corrected image files and adjusted the photo layout to show whole images.
+- Extended map navigation beyond Barcelona and displayed the profile photo gallery in chronological order.
+- Raised the globe zoom limit to 2.4 times its initial size while keeping the circular boundary.
+- Added ordering and expandable lists to the profile, a horizontal photo gallery and a fix for hidden profile sections.
+- Added colour cues to emotion choices and separate symbols for songs and albums in the memory form.
+- Marked the active navigation section with a pink underline.
+- Added personal and global views to emotion pages, with expandable city lists and labels for demonstration counts.
+
+## 2026-12-11 — Live place and city suggestions
+- Added place and city suggestions through Photon and OpenStreetMap, with place results guided by the selected city.
+- Kept manual entry available when a city or place is not found.
+- Limited globe zoom out to the initial circular view.
+- Made the landing page fixed while allowing the project and profile pages to scroll independently.
+- Included the geography section in the project page and updated the personal profile with Alice Liviero, age 22, based in Torino.
+
+## 2026-12-02 — Memory form, favourites and pointer
+- Updated the navigation links and moved the scroll instruction below the landing title and description.
+- Added two-finger movement and zoom to the globe, with content clipped to the circular edge.
+- Added song and album choices, artist and place fields, and photo selection from camera, gallery or files.
+- Added a heart control for saving pins to favourites and ordering saved items by date.
+- Updated memory cards with artwork, album information when available, and an Open Spotify link.
+- Prepared server routes for Spotify search using private environment credentials and added a local development server.
+- Added a custom pointer with a changing glow across pages and removed the persistent text cursor when opening the form.
+
+## 2026-11-30 — Separate exploration pages
+- Added pulsing city points and dedicated pages for the map, emotions and project.
+- Added search, favourites and profile pages.
+- Connected example music search results to Spotify and city maps, including an emotional search alias.
+- Stored favourites and saved pins in the browser and labelled example profile data.
+
+## 2026-11-25 — Globe controls and memory entry
+- Centred and resized the globe beside the title, with Europe visible on opening.
+- Refined cursor rotation to stop on city hover and before selecting a city.
+- Added the plus button and a form for a city, place, emotion, song, artist, note and photo.
+- Added two-finger horizontal and vertical rotation and updated the landing instructions.
+- Made the EC logo return to the globe and kept the header controls visible on the map.
+
+## 2026-11-24 — Landing, geography and gallery
+- Built the interactive globe with 48 selected cities and capitals, including Barcelona, Torino, Sassuolo, Venezia and Paris.
+- Added a Barcelona map with ten emotion pins and cards containing a photo, music, mood and note. Other cities initially used schematic maps.
+- Created a scroll section with a pink glow and animated city traces, followed by a horizontal gallery of ten personal photographs.
+- Refined the landing copy around places, music and feelings, set Europe as the opening globe view and adjusted the glow transition into the dark gallery.
 
 ## 2026-11-17 – Project definition, Dark Mode identity, and documentation update
 - **Changes:** updated `index.html` with the project title (*Echoes in the City: a spatial and emotional cartography of music*), description, and research question in English; updated `style.css` with Helvetica typography and the Dark Mode palette (`#0F1115`, `#F3F4F6`, `#BD2DAA`, `#F57CE5`, `#B9FAF8`); updated `memoria.md`, `context.md`, and `log.md`.
