@@ -1,39 +1,41 @@
 # Echoes in the Cities
 
-Questa cartella contiene il sito aggiornato del progetto Personal Project Web di Elisava.
+An interactive atlas connecting places, music and emotions. Explore the globe, open a city map, discover memories and add your own photo, song or album, feeling and note.
 
-## File del sito
+## Open the project
 
-- `index.html` — landing page, mappa interattiva e galleria
-- `style.css` — stile e animazioni responsive
-- `script.js` — globo, ricerca città, ricordi di Barcellona e galleria
-- `assets/gallery/` — le dieci immagini usate dal sito
+The published static site is at https://aliceliviero.github.io/Proyecto_Personal_WEB_ELISAVA/ .
 
-Per vedere il sito in locale, avvia `node dev.js` in questa cartella e apri `http://127.0.0.1:8765/` (in alternativa, `npm start`). Tieni il server attivo: quando salvi una modifica a HTML, CSS, JavaScript o alle immagini, l'anteprima nel browser si aggiorna automaticamente. Anche `server.js` e `.env` vengono riavviati automaticamente. Per riaprire direttamente il modulo Add a Memory usa `http://127.0.0.1:8765/index.html?addPin=1`. Il server locale gestisce le ricerche live Spotify e luoghi.
+For the full local experience, install Node.js 18 or later, open a terminal in the project folder and run:
 
-## Attivare i suggerimenti Spotify
+```sh
+npm start
+```
 
-La ricerca live usa il catalogo Spotify Web API tramite il server in `server.js`. Per cercare canzoni e artisti non serve collegare il tuo account Spotify personale: serve un'app Spotify Developer.
+Open http://127.0.0.1:8765/ . The development process reloads the browser when project files change.
 
-1. Crea un'app nel [Spotify Developer Dashboard](https://developer.spotify.com/dashboard).
-2. Nelle impostazioni dell'app copia il Client ID e il Client Secret.
-3. Apri `.env` e incolla i valori dopo `SPOTIFY_CLIENT_ID=` e `SPOTIFY_CLIENT_SECRET=`.
-4. Riavvia `node dev.js` e digita almeno due caratteri nel campo della canzone.
+## What works
 
-Il file `.env` è escluso da Git e le credenziali restano sul server, non nel browser. Spotify aggiorna nel tempo i requisiti di accesso; controlla la fascia dell'app nel Developer Dashboard. Nella fascia Personal attuale l'app è pensata per uso personale/non commerciale, richiede Premium al proprietario e consente l'accesso al proprietario più cinque utenti aggiunti. L'uso da parte di tutti richiede l'accesso Business approvato da Spotify. Senza credenziali si può comunque scrivere liberamente canzone e artista, ma i suggerimenti live non sono disponibili.
+- Explore the globe and open city maps with memory pins.
+- Search places, music and emotions, browse the project and emotion pages, and save favourite cities and pins in the browser.
+- Add a memory with a photo and choose private or public visibility when the Node server is running.
+- Search for places and cities through Photon. Spotify suggestions require server credentials. Manual music entry remains available without them.
 
-I suggerimenti live dei luoghi usano Photon, un servizio di ricerca basato su OpenStreetMap. Il server demo è indicato per ricerche occasionali e non garantisce disponibilità; per un sito pubblico con più traffico, configura un'istanza Photon dedicata o un provider di geocodifica con un piano adatto.
+GitHub Pages serves static files. On Pages, new private memories and favourites are stored in the current browser. Shared public pins and live search endpoints require a running Node server. The published site needs internet access for map tiles and external music embeds.
 
-Per pubblicare le ricerche Spotify e dei luoghi online, il server va ospitato su un servizio backend. GitHub Pages da solo ospita file statici e non esegue `server.js`; conserva i segreti come variabili private del servizio di hosting, mai nei file pubblici del sito. Il sito può restare su GitHub Pages e usare un backend separato.
+## Spotify configuration
 
-## Visibilità dei pin
+Copy `.env.example` to `.env` and enter your Spotify developer app's `SPOTIFY_CLIENT_ID` and `SPOTIFY_CLIENT_SECRET`. Restart the server. Keep `.env` private. Spotify access depends on the app's current permissions.
 
-Nel modulo si può scegliere tra Public e Private. Il server mostra i pin pubblici a tutti e i pin privati soltanto al browser che li ha creati. L’identità è conservata in un cookie del browser. Se il cookie viene cancellato, i pin privati non sono recuperabili da quel browser.
+## Deployment
 
-Per condividere i pin tra utenti serve un hosting che esegua `server.js` e conservi in modo persistente il file `.pin-store.json`. GitHub Pages serve solo file statici, quindi non abilita la condivisione. Il file dei pin e le credenziali sono esclusi da Git.
+The repository root is the static entry point. To support shared pins online, host `server.js` on a Node service with a persistent, private volume for `.pin-store.json`, set `HOST=0.0.0.0` and use the service's `PORT`. Serve the site from that same origin so the API and cookies work. Configure Spotify credentials as private environment variables. The file store is intended for a small prototype and needs a production database and authentication for broader use.
 
-## Pubblicazione su GitHub
+## Project documentation
 
-Le modifiche locali non si sincronizzano automaticamente con GitHub. Per pubblicarle, carica o invia con commit e push i file aggiornati di questa cartella, inclusa `assets/gallery/`. La sorgente di GitHub Pages deve puntare a una cartella che contenga `index.html`; se il repository mantiene `Projecte-Inicial-main/` come sottocartella, configura la pubblicazione per usare quella cartella.
+- `CONTEXT.md` describes the current structure and limitations.
+- `SOUL.md` records the design intent and voice.
+- `INSTRUCTIONS.md` explains how to work on the project.
+- `LOG.md` records significant changes.
 
-Il globo mostra una selezione internazionale di capitali e città principali. Barcellona contiene dieci ricordi dimostrativi; le mappe delle altre città sono schematiche.
+The repository root is the current version of the site.
